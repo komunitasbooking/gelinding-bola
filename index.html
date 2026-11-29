@@ -4,21 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Gelinding Bola</title>
-    
+
     <!-- Memanggil File Manifest Resmi -->
     <link rel="manifest" href="manifest.json">
 
     <style>
-        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background-color: #ffffff; }
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background-color: #111111; }
         iframe { border: none; width: 100%; height: 100%; }
     </style>
 </head>
 <body>
 
-    <!-- URL Aplikasi GAS Anda -->
-    <iframe src="https://script.google.com/macros/s/AKfycbzTYBBguvNrZm7VBgJ8VnQdkwcXcp_eXcgRLGzWtZWzBL3JEagAdSZOIYrfZz5PxlUIqg/exec"></iframe>
+    <!-- src diisi lewat script agar ?tkn= ikut diteruskan -->
+    <iframe id="bolaFrame"></iframe>
 
     <script>
+        // Teruskan query string (contoh: ?tkn=xxxx) dari wrapper ke GAS Gelinding Bola
+        const baseUrl = "https://script.google.com/macros/s/AKfycbzTYBBguvNrZm7VBgJ8VnQdkwcXcp_eXcgRLGzWtZWzBL3JEagAdSZOIYrfZz5PxlUIqg/exec";
+        document.getElementById("bolaFrame").src = baseUrl + window.location.search;
+
         // Mendaftarkan File Service Worker Resmi
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js')
